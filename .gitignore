@@ -1,0 +1,15 @@
+# OPSD data: licence not yet confirmed, so no data or derived data is committed
+data/
+*.parquet
+*.csv
+*.zip
+
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+models/

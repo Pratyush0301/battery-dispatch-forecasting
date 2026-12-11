@@ -1,0 +1,70 @@
+{
+  "battery": {
+    "cycle_cost": 0.0,
+    "energy_mwh": 2.0,
+    "eta_round_trip": 0.88,
+    "power_mw": 1.0,
+    "rule_k_hours": 2,
+    "soc0_frac": 0.5
+  },
+  "expectations_from_tune": [
+    "DK_1: LP on the naive average (yesterday, last week) earns more than LP on scaled LightGBM.",
+    "GB_GBN: LP on LightGBM earns slightly more than LP on the naive average.",
+    "Both: forecast-driven LPs earn clearly more than the simple rule; perfect foresight is far above.",
+    "2020 prices are lower and more volatile than 2015-2019, so shares of perfect foresight may drop."
+  ],
+  "forecast": {
+    "grid": {
+      "detrend": [
+        false,
+        true
+      ],
+      "n_estimators": [
+        200,
+        500
+      ],
+      "num_leaves": [
+        15,
+        63
+      ]
+    },
+    "k_hours": 4,
+    "quantiles": [
+      0.1,
+      0.5,
+      0.9
+    ]
+  },
+  "markets": {
+    "DK_1": {
+      "amplitude": 2.5,
+      "lgbm_params": {
+        "detrend": true,
+        "n_estimators": 500,
+        "num_leaves": 63
+      }
+    },
+    "GB_GBN": {
+      "amplitude": 1.0,
+      "lgbm_params": {
+        "detrend": false,
+        "n_estimators": 200,
+        "num_leaves": 15
+      }
+    }
+  },
+  "split": {
+    "test": [
+      "2020-01-01",
+      "2020-09-30"
+    ],
+    "train": [
+      "2015-01-01",
+      "2017-12-31"
+    ],
+    "tune": [
+      "2018-01-01",
+      "2019-12-31"
+    ]
+  }
+}

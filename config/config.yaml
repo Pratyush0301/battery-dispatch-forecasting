@@ -1,0 +1,50 @@
+seed: 42
+paths:
+  raw_csv: data/raw/time_series_60min_singleindex.csv
+  processed: data/processed
+  reports: reports
+data:
+  timestamp_col: utc_timestamp
+  markets:
+    main: DK_1
+    robustness: GB_GBN
+  columns:            # suffixes appended to the zone prefix
+    price: price_day_ahead
+    load_actual: load_actual_entsoe_transparency
+    load_forecast: load_forecast_entsoe_transparency
+    wind: wind_generation_actual
+    solar: solar_generation_actual
+  expected_hours: 50401   # rows in the file as downloaded
+  sha256: 6a7f2bc571314cbf9c321cc03437691cd4be95c3a6f075e60ff99e8035c704c8
+split:                  # chronological, UTC dates
+  train: ["2015-01-01", "2017-12-31"]
+  tune: ["2018-01-01", "2019-12-31"]
+  test: ["2020-01-01", "2020-09-30"]   # scored once
+forecast:
+  quantiles: [0.1, 0.5, 0.9]
+  grid:
+    num_leaves: [15, 63]
+    n_estimators: [200, 500]
+    detrend: [false, true]
+  k_hours: 4            # hours the decision metrics pick as cheapest / dearest
+battery:                # stated assumptions, not a real asset
+  power_mw: 1.0
+  energy_mwh: 2.0       # a 2-hour battery
+  eta_round_trip: 0.88  # split evenly between charging and discharging
+  soc0_frac: 0.5        # every day starts and ends at this state of charge
+  cycle_cost: 0.0       # currency per MWh discharged (degradation proxy); varied in sensitivity
+  rule_k_hours: 2       # simple rule: charge in k cheapest and discharge in k dearest hours
+value:
+  amplitude_grid: [1.0, 1.5, 2.0, 2.5, 3.0]
+  noise_sigmas: [0, 2, 5, 10, 20]      # price units, iid Gaussian added to the true price
+  noise_seeds: 3
+  risk_lambdas: [0.0, 0.25, 0.5, 1.0]
+  durations_h: [1, 2, 4]
+  efficiencies: [0.80, 0.88, 0.95]
+  cycle_costs: [0, 5, 10]
+final:
+  dry_run_train_end: "2019-06-30"
+  dry_run_test: ["2019-07-01", "2019-09-30"]
+  train_end: "2019-12-31"            # final models train on 2015-2019
+  frozen_file: reports/06_frozen_settings.json
+  lock_file: reports/06_final_run.lock
